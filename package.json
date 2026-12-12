@@ -9,5 +9,6 @@
     "typecheck": "pnpm -r typecheck",
     "design:lint": "npx @google/design.md lint DESIGN.md",
     "design:theme": "node scripts/gen-theme.mjs"
-  }
+  },
+  "license": "AGPL-3.0-only"
 }

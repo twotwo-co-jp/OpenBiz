@@ -33,6 +33,8 @@ function PublicLayout() {
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center gap-x-6 gap-y-2 px-5 py-6 text-xs text-text-muted">
           <span className="font-bold text-text">OpenBiz</span>
           <span>日本の小さな会社のための、オープンソースの業務システム</span>
+          <a href="https://github.com/tzz-dev/OpenBiz" target="_blank" rel="noreferrer" className="font-semibold hover:text-text">GitHub</a>
+          <span>ライセンス: AGPL-3.0</span>
           <span className="ml-auto">開発中のプロトタイプです。表示しているデータはすべて架空のサンプルです。</span>
         </div>
       </footer>

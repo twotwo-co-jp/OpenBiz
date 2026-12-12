@@ -17,3 +17,11 @@ pnpm test
 pnpm design:lint
 pnpm design:theme   # DESIGN.md から apps/web/src/theme.generated.css を再生成
 ```
+
+## ライセンス
+
+ソースコードは [GNU Affero General Public License v3.0](LICENSE)(AGPL-3.0)で公開します。
+ネットワーク越しにサービスとして提供する場合も、改変したソースコードを利用者へ公開する必要があります。
+
+次のものはコードとは別扱いで、AGPL の対象に含みません。
+- 名称「OpenBiz」、ロゴ、マスコット「ビズくん」(`brand/` 配下の素材)。無断で再配布・改変して別のサービスの名称やキャラクターとして使うことはできません。
