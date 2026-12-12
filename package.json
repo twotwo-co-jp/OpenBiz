@@ -1,0 +1,13 @@
+{
+  "name": "openbiz",
+  "private": true,
+  "packageManager": "pnpm@10.26.1",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @openbiz/web --filter @openbiz/server dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "design:lint": "npx @google/design.md lint DESIGN.md",
+    "design:theme": "node scripts/gen-theme.mjs"
+  }
+}
