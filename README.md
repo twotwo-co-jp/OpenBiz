@@ -18,6 +18,10 @@ pnpm design:lint
 pnpm design:theme   # DESIGN.md から apps/web/src/theme.generated.css を再生成
 ```
 
+## 貢献
+
+貢献してくださる方は [CONTRIBUTING.md](CONTRIBUTING.md) を読んでください。コミットには [DCO](DCO.md) の署名(`git commit -s`)が必要です。
+
 ## ライセンス
 
 ソースコードは [GNU Affero General Public License v3.0](LICENSE)(AGPL-3.0)で公開します。
