@@ -17,7 +17,7 @@ const s = (id: string, label: string, desc: string, count?: string): SubItem => 
 
 export const MODULES: Module[] = [
   { id: "home", label: "ホーム", short: "ホーム", icon: Home, color: "module-home", workbench: false, groups: [
-    { label: "概要", items: [s("dashboard", "ダッシュボード", ""), s("tasks", "タスク", "期限のある業務タスクをモジュール横断で一覧し、担当者へ割り当てます。"), s("notices", "お知らせ", "法改正・規則パック更新・システムからのお知らせを表示します。")] }] },
+    { label: "概要", items: [s("dashboard", "ダッシュボード", ""), s("tasks", "タスク", "期限のある業務タスクをモジュール横断で一覧し、担当者へ割り当てます。"), s("notices", "お知らせ", "法改正・規則パック更新・システムからのお知らせを表示します。"), s("features", "すべての機能", "OpenBiz のすべての機能を一覧し、サイドバーに表示するものを選びます。")] }] },
   { id: "accounting", label: "会計", short: "会計", icon: BookOpen, color: "module-accounting", workbench: true, groups: [
     { label: "仕訳・帳簿", items: [s("entry", "仕訳入力", ""), s("journal", "仕訳帳", "登録済み仕訳を日付順に一覧します。訂正は赤伝(反対仕訳)で行い、履歴が残ります。"), s("ledger", "総勘定元帳", "勘定科目ごとの明細と残高推移を確認します。証憑へ双方向に辿れます。"), s("trial", "試算表", "月次・年次の合計残高試算表を表示し、月次締めのチェックに使います。")] },
     { label: "決算・マスタ", items: [s("statements", "損益計算書・貸借対照表", "決算書を生成し、比較年度・部門別内訳とあわせて出力します。"), s("accounts", "勘定科目", "勘定科目と補助科目、税区分の既定値を管理します。"), s("assets", "固定資産", "固定資産台帳と減価償却の自動仕訳、償却資産申告への連携を扱います。"), s("partners", "取引先", "取引先マスタとインボイス登録番号の管理を行います。")] }] },
@@ -59,20 +59,34 @@ export const MODULES: Module[] = [
 export const findModule = (id: string) => MODULES.find((m) => m.id === id);
 export const firstSub = (m: Module) => m.groups.flatMap((g) => g.items).find((i) => i.id === m.def) ?? m.groups[0]!.items[0]!;
 
-/** デモの表示モード。full は全モジュール、individual は個人事業主向けに絞った表示。 */
+/** デモの表示モード。サンプルデータ(事業者・数字)の出し分けに使う。 */
 export type DemoView = "full" | "individual";
-/** 個人事業主向けに表示するモジュールと、(絞る場合は)その中の画面ID。 */
+/** 個人事業主向けのプリセットで表示するモジュールと、(絞る場合は)その中の画面ID。 */
 const INDIVIDUAL: Record<string, true | string[]> = {
   home: true, invoicing: true, documents: true, settings: true,
   accounting: ["entry", "journal", "statements"],
 };
-export function modulesFor(view: DemoView): Module[] {
-  if (view === "full") return MODULES;
-  return MODULES.flatMap((m) => {
+/** サイドバーから外せない画面(これを隠すと機能の一覧に戻れなくなる)。 */
+export const LOCKED = new Set(["home/features"]);
+export const itemKey = (m: Module, i: SubItem) => `${m.id}/${i.id}`;
+
+/** プリセットに対応する「隠す画面」のキー(`モジュールID/画面ID`)の一覧。 */
+export function presetHidden(view: DemoView): string[] {
+  if (view === "full") return [];
+  return MODULES.flatMap((m) => m.groups.flatMap((g) => g.items).filter((i) => {
     const rule = INDIVIDUAL[m.id];
-    if (!rule) return [];
-    if (rule === true) return [m];
-    const groups = m.groups.map((g) => ({ ...g, items: g.items.filter((i) => rule.includes(i.id)) })).filter((g) => g.items.length);
-    return [{ ...m, groups, def: undefined }];
+    return !(rule === true || (rule && rule.includes(i.id)));
+  }).map((i) => itemKey(m, i)));
+}
+
+/** 隠す画面を除いたモジュール一覧(サイドバー用)。全部隠れたモジュールは出さない。 */
+export function modulesFor(hidden: readonly string[]): Module[] {
+  if (!hidden.length) return MODULES;
+  const off = new Set(hidden);
+  return MODULES.flatMap((m) => {
+    const groups = m.groups.map((g) => ({ ...g, items: g.items.filter((i) => LOCKED.has(itemKey(m, i)) || !off.has(itemKey(m, i))) })).filter((g) => g.items.length);
+    if (!groups.length) return [];
+    const stillHasDef = groups.some((g) => g.items.some((i) => i.id === m.def));
+    return [{ ...m, groups, def: stillHasDef ? m.def : undefined }];
   });
 }

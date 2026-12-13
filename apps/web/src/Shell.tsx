@@ -14,7 +14,7 @@ import { UserMenu } from "./components/UserMenu";
 export function Shell() {
   const [, mid = "home", sid] = useLocation({ select: (l) => l.pathname.split("/").filter(Boolean) });
   const prefs = usePrefs();
-  const visible = modulesFor(prefs.view);
+  const visible = modulesFor(prefs.navHidden);
   const mod = visible.find((m) => m.id === mid) ?? findModule(mid) ?? MODULES[0]!;
   const density = prefs.density ?? (mod.workbench ? "compact" : "standard");
   useEffect(() => applyPrefs(prefs, mod.workbench), [prefs, mod.workbench]);

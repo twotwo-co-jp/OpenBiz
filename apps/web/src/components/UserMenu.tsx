@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { LayoutList, LogOut } from "lucide-react";
+import { presetHidden } from "../modules";
 import { PROFILES } from "../lib/demo-profile";
 import { setPrefs, usePrefs } from "../lib/prefs";
 
@@ -32,7 +33,7 @@ export function UserMenu() {
           </div>
           <div className="my-1 border-t border-border" />
           <button type="button" role="menuitem"
-            onClick={() => { setPrefs({ view: view === "full" ? "individual" : "full" }); setOpen(false); }}
+            onClick={() => { const v = view === "full" ? "individual" : "full"; setPrefs({ view: v, navHidden: presetHidden(v) }); setOpen(false); }}
             className="flex h-10 w-full items-center gap-2 rounded-xl px-3 text-left text-[13.5px] font-semibold text-text hover:bg-surface-muted">
             <LayoutList size={16} aria-hidden />{view === "full" ? "個人事業主向けの表示にする" : "すべての機能を表示する"}
           </button>

@@ -22,6 +22,7 @@ import { Route as DemoDocumentsListRouteImport } from './routes/demo/documents.l
 import { Route as DemoExpensesListRouteImport } from './routes/demo/expenses.list'
 import { Route as DemoFilingConsumptionRouteImport } from './routes/demo/filing.consumption'
 import { Route as DemoHomeDashboardRouteImport } from './routes/demo/home.dashboard'
+import { Route as DemoHomeFeaturesRouteImport } from './routes/demo/home.features'
 import { Route as DemoHrEmployeesRouteImport } from './routes/demo/hr.employees'
 import { Route as DemoInventoryListRouteImport } from './routes/demo/inventory.list'
 import { Route as DemoInvoicingInvoicesRouteImport } from './routes/demo/invoicing.invoices'
@@ -94,6 +95,11 @@ const DemoHomeDashboardRoute = DemoHomeDashboardRouteImport.update({
   path: '/home/dashboard',
   getParentRoute: () => DemoRoute,
 } as any)
+const DemoHomeFeaturesRoute = DemoHomeFeaturesRouteImport.update({
+  id: '/home/features',
+  path: '/home/features',
+  getParentRoute: () => DemoRoute,
+} as any)
 const DemoHrEmployeesRoute = DemoHrEmployeesRouteImport.update({
   id: '/hr/employees',
   path: '/hr/employees',
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/demo/expenses/list': typeof DemoExpensesListRoute
   '/demo/filing/consumption': typeof DemoFilingConsumptionRoute
   '/demo/home/dashboard': typeof DemoHomeDashboardRoute
+  '/demo/home/features': typeof DemoHomeFeaturesRoute
   '/demo/hr/employees': typeof DemoHrEmployeesRoute
   '/demo/inventory/list': typeof DemoInventoryListRoute
   '/demo/invoicing/invoices': typeof DemoInvoicingInvoicesRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/demo/expenses/list': typeof DemoExpensesListRoute
   '/demo/filing/consumption': typeof DemoFilingConsumptionRoute
   '/demo/home/dashboard': typeof DemoHomeDashboardRoute
+  '/demo/home/features': typeof DemoHomeFeaturesRoute
   '/demo/hr/employees': typeof DemoHrEmployeesRoute
   '/demo/inventory/list': typeof DemoInventoryListRoute
   '/demo/invoicing/invoices': typeof DemoInvoicingInvoicesRoute
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/demo/expenses/list': typeof DemoExpensesListRoute
   '/demo/filing/consumption': typeof DemoFilingConsumptionRoute
   '/demo/home/dashboard': typeof DemoHomeDashboardRoute
+  '/demo/home/features': typeof DemoHomeFeaturesRoute
   '/demo/hr/employees': typeof DemoHrEmployeesRoute
   '/demo/inventory/list': typeof DemoInventoryListRoute
   '/demo/invoicing/invoices': typeof DemoInvoicingInvoicesRoute
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/demo/expenses/list'
     | '/demo/filing/consumption'
     | '/demo/home/dashboard'
+    | '/demo/home/features'
     | '/demo/hr/employees'
     | '/demo/inventory/list'
     | '/demo/invoicing/invoices'
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/demo/expenses/list'
     | '/demo/filing/consumption'
     | '/demo/home/dashboard'
+    | '/demo/home/features'
     | '/demo/hr/employees'
     | '/demo/inventory/list'
     | '/demo/invoicing/invoices'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/demo/expenses/list'
     | '/demo/filing/consumption'
     | '/demo/home/dashboard'
+    | '/demo/home/features'
     | '/demo/hr/employees'
     | '/demo/inventory/list'
     | '/demo/invoicing/invoices'
@@ -360,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoHomeDashboardRouteImport
       parentRoute: typeof DemoRoute
     }
+    '/demo/home/features': {
+      id: '/demo/home/features'
+      path: '/home/features'
+      fullPath: '/demo/home/features'
+      preLoaderRoute: typeof DemoHomeFeaturesRouteImport
+      parentRoute: typeof DemoRoute
+    }
     '/demo/hr/employees': {
       id: '/demo/hr/employees'
       path: '/hr/employees'
@@ -437,6 +456,7 @@ interface DemoRouteChildren {
   DemoExpensesListRoute: typeof DemoExpensesListRoute
   DemoFilingConsumptionRoute: typeof DemoFilingConsumptionRoute
   DemoHomeDashboardRoute: typeof DemoHomeDashboardRoute
+  DemoHomeFeaturesRoute: typeof DemoHomeFeaturesRoute
   DemoHrEmployeesRoute: typeof DemoHrEmployeesRoute
   DemoInventoryListRoute: typeof DemoInventoryListRoute
   DemoInvoicingInvoicesRoute: typeof DemoInvoicingInvoicesRoute
@@ -454,6 +474,7 @@ const DemoRouteChildren: DemoRouteChildren = {
   DemoExpensesListRoute: DemoExpensesListRoute,
   DemoFilingConsumptionRoute: DemoFilingConsumptionRoute,
   DemoHomeDashboardRoute: DemoHomeDashboardRoute,
+  DemoHomeFeaturesRoute: DemoHomeFeaturesRoute,
   DemoHrEmployeesRoute: DemoHrEmployeesRoute,
   DemoInventoryListRoute: DemoInventoryListRoute,
   DemoInvoicingInvoicesRoute: DemoInvoicingInvoicesRoute,
