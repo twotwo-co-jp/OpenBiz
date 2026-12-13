@@ -3,12 +3,12 @@ import { useSyncExternalStore } from "react";
 export type ThemeMode = "system" | "light" | "dark";
 export type Density = "standard" | "compact";
 import type { DemoView } from "../modules";
-interface Prefs { theme: ThemeMode; density: Density | null; hideBiz: boolean; view: DemoView; navHidden: string[] }
+interface Prefs { theme: ThemeMode; density: Density | null; hideBiz: boolean; view: DemoView; navHidden: string[]; moduleOrder: string[]; itemOrder: Record<string, string[]> }
 
 const KEY = "openbiz.prefs";
 let prefs: Prefs = (() => {
-  try { return { theme: "system", density: null, hideBiz: false, view: "full", navHidden: [], ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; }
-  catch { return { theme: "system", density: null, hideBiz: false, view: "full", navHidden: [] }; }
+  try { return { theme: "system", density: null, hideBiz: false, view: "full", navHidden: [], moduleOrder: [], itemOrder: {}, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; }
+  catch { return { theme: "system", density: null, hideBiz: false, view: "full", navHidden: [], moduleOrder: [], itemOrder: {} }; }
 })();
 const subs = new Set<() => void>();
 

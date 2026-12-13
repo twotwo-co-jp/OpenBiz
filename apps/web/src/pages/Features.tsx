@@ -28,10 +28,11 @@ export function Features() {
   return (
     <Page
       title="すべての機能"
-      desc="OpenBiz のすべての機能です。サイドバーに出したいものを選んでください(選んだ内容は、このブラウザに保存されます)"
+      desc="OpenBiz のすべての機能です。サイドバーに出したいものを選んでください。並び順は、サイドバーの項目をドラッグ(または Alt + ↑↓)で変えられます。どちらも、このブラウザに保存されます"
       actions={<>
         <Btn small onClick={() => { setHidden(presetHidden("individual")); toast("個人事業主向けの表示にしました"); }}>個人事業主向けにする</Btn>
         <Btn small onClick={() => { setHidden([]); toast("すべての機能を表示しました"); }}>すべて表示する</Btn>
+        <Btn small onClick={() => { setPrefs({ moduleOrder: [], itemOrder: {} }); toast("並び順を元に戻しました"); }}>並び順を元に戻す</Btn>
       </>}
     >
       <div className="grid gap-4">

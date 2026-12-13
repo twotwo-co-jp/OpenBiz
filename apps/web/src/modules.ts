@@ -1,3 +1,4 @@
+import { applyOrder } from "./lib/reorder";
 import { BookOpen, Home, FileText, ShoppingCart, Receipt, Folder, Wallet, CalendarDays, Users, Clock, Package, FileCheck, Settings, type LucideIcon } from "lucide-react";
 
 export interface SubItem { id: string; label: string; desc: string; count?: string }
@@ -79,14 +80,19 @@ export function presetHidden(view: DemoView): string[] {
   }).map((i) => itemKey(m, i)));
 }
 
-/** 隠す画面を除いたモジュール一覧(サイドバー用)。全部隠れたモジュールは出さない。 */
-export function modulesFor(hidden: readonly string[]): Module[] {
-  if (!hidden.length) return MODULES;
+/** 並び順を保存するときのキー(モジュール内のグループごと)。 */
+export const groupKey = (m: Module, g: Group) => `${m.id}:${g.label}`;
+
+/** 隠す画面を除き、並び順を反映したモジュール一覧(サイドバー用)。全部隠れたモジュールは出さない。 */
+export function modulesFor(hidden: readonly string[], moduleOrder: readonly string[] = [], itemOrder: Record<string, string[]> = {}): Module[] {
   const off = new Set(hidden);
-  return MODULES.flatMap((m) => {
-    const groups = m.groups.map((g) => ({ ...g, items: g.items.filter((i) => LOCKED.has(itemKey(m, i)) || !off.has(itemKey(m, i))) })).filter((g) => g.items.length);
+  const list = MODULES.flatMap((m) => {
+    const groups = m.groups
+      .map((g) => ({ ...g, items: applyOrder(g.items.filter((i) => LOCKED.has(itemKey(m, i)) || !off.has(itemKey(m, i))), itemOrder[groupKey(m, g)]) }))
+      .filter((g) => g.items.length);
     if (!groups.length) return [];
     const stillHasDef = groups.some((g) => g.items.some((i) => i.id === m.def));
     return [{ ...m, groups, def: stillHasDef ? m.def : undefined }];
   });
+  return applyOrder(list, moduleOrder);
 }

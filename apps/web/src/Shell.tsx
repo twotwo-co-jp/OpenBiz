@@ -5,7 +5,8 @@ import { Bell, Menu, Search } from "lucide-react";
 import { Toaster, toast } from "./lib/toast";
 import { app } from "./lib/app-state";
 import { useNavigate } from "@tanstack/react-router";
-import { MODULES, findModule, firstSub, modulesFor } from "./modules";
+import { MODULES, findModule, firstSub, groupKey, modulesFor, type Group, type Module } from "./modules";
+import { applyOrder, reslot, useReorder } from "./lib/reorder";
 import { Seg } from "./components/ui";
 import { applyPrefs, setPrefs, usePrefs } from "./lib/prefs";
 import { PROFILES } from "./lib/demo-profile";
@@ -14,12 +15,14 @@ import { UserMenu } from "./components/UserMenu";
 export function Shell() {
   const [, mid = "home", sid] = useLocation({ select: (l) => l.pathname.split("/").filter(Boolean) });
   const prefs = usePrefs();
-  const visible = modulesFor(prefs.navHidden);
+  const visible = modulesFor(prefs.navHidden, prefs.moduleOrder, prefs.itemOrder);
   const mod = visible.find((m) => m.id === mid) ?? findModule(mid) ?? MODULES[0]!;
   const density = prefs.density ?? (mod.workbench ? "compact" : "standard");
   useEffect(() => applyPrefs(prefs, mod.workbench), [prefs, mod.workbench]);
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const railFull = applyOrder(MODULES, prefs.moduleOrder).map((m) => m.id);
+  const railProps = useReorder("rail", visible.map((m) => m.id), (next) => setPrefs({ moduleOrder: reslot(railFull, next) }));
   const active = mod.groups.flatMap((g) => g.items).find((i) => i.id === sid);
 
   return (
@@ -31,7 +34,8 @@ export function Shell() {
           const on = m.id === mod.id;
           return (
             <Link key={m.id} to="/demo/$module/$sub" params={{ module: m.id, sub: firstSub(m).id }} aria-label={m.label} aria-current={on ? "page" : undefined}
-              className={`relative flex w-[54px] shrink-0 flex-col items-center gap-[3px] rounded-full pb-1.5 pt-2 text-[11px] font-semibold leading-tight transition-colors duration-[120ms] ${on ? "text-on-module" : "text-text-muted hover:bg-surface-muted hover:text-text"}`}
+              title="ドラッグ、または Alt + ↑↓ で並べ替え" {...railProps(m.id)}
+              className={`${dragCls} relative flex w-[54px] shrink-0 flex-col items-center gap-[3px] rounded-full pb-1.5 pt-2 text-[11px] font-semibold leading-tight transition-colors duration-[120ms] ${on ? "text-on-module" : "text-text-muted hover:bg-surface-muted hover:text-text"}`}
               style={on ? { background: `var(--color-${m.color})` } : undefined}>
               <m.icon size={18} aria-hidden />{m.short}{m.count && <span className="absolute right-1 top-0.5 min-w-[17px] rounded-full border-2 border-sidebar bg-warning-soft px-1 text-[10px] font-bold leading-[13px] text-warning-text">{m.count}</span>}
             </Link>
@@ -50,18 +54,7 @@ export function Shell() {
           {mod.label}
         </div>
         <nav aria-label="モジュール内メニュー" className="flex flex-col gap-px px-2.5 pb-2.5">
-          {mod.groups.map((g) => (
-            <div key={g.label}>
-              <div className="px-2 pb-1 pt-3 text-[11px] font-semibold tracking-wider text-text-faint">{g.label}</div>
-              {g.items.map((it) => (
-                <Link key={it.id} to="/demo/$module/$sub" params={{ module: mod.id, sub: it.id }} activeOptions={{ exact: true }}
-                  className="block min-h-[38px] rounded-full px-3.5 py-2 text-[13.5px] text-text-muted transition-colors duration-[120ms] hover:bg-surface-muted hover:text-text data-[status=active]:font-bold data-[status=active]:text-text"
-                  style={it.id === sid ? { background: `color-mix(in srgb, var(--color-${mod.color}) 15%, var(--color-surface))` } : undefined}>
-                  {it.label}{it.count && <span className="float-right rounded-full bg-warning-soft px-1.5 text-[11px] font-bold leading-[18px] text-warning-text">{it.count}</span>}
-                </Link>
-              ))}
-            </div>
-          ))}
+          {mod.groups.map((g) => <SubGroup key={g.label} mod={mod} g={g} sid={sid} />)}
         </nav>
       </aside>
 
@@ -85,6 +78,30 @@ export function Shell() {
         <main className={`${mod.workbench ? "workbench" : ""} mx-auto w-full max-w-[var(--spacing-content-max)] px-8 pb-16 pt-6`}><Outlet /></main>
         <Toaster />
       </div>
+    </div>
+  );
+}
+
+const dragCls = "data-[dragging=true]:opacity-40 data-[over=true]:ring-2 data-[over=true]:ring-primary";
+
+/** モジュール内メニューの 1 グループ。同じグループの中でだけ、ドラッグで並べ替えられる。 */
+function SubGroup({ mod, g, sid }: { mod: Module; g: Group; sid: string | undefined }) {
+  const { itemOrder } = usePrefs();
+  const key = groupKey(mod, g);
+  const fullGroup = MODULES.find((m) => m.id === mod.id)?.groups.find((x) => x.label === g.label);
+  const full = applyOrder(fullGroup?.items ?? g.items, itemOrder[key]).map((i) => i.id);
+  const props = useReorder(`sub:${key}`, g.items.map((i) => i.id), (next) => setPrefs({ itemOrder: { ...itemOrder, [key]: reslot(full, next) } }));
+  return (
+    <div>
+      <div className="px-2 pb-1 pt-3 text-[11px] font-semibold tracking-wider text-text-faint">{g.label}</div>
+      {g.items.map((it) => (
+        <Link key={it.id} to="/demo/$module/$sub" params={{ module: mod.id, sub: it.id }} activeOptions={{ exact: true }}
+          title="ドラッグ、または Alt + ↑↓ で並べ替え" {...props(it.id)}
+          className={`${dragCls} block min-h-[38px] rounded-full px-3.5 py-2 text-[13.5px] text-text-muted transition-colors duration-[120ms] hover:bg-surface-muted hover:text-text data-[status=active]:font-bold data-[status=active]:text-text`}
+          style={it.id === sid ? { background: `color-mix(in srgb, var(--color-${mod.color}) 15%, var(--color-surface))` } : undefined}>
+          {it.label}{it.count && <span className="float-right rounded-full bg-warning-soft px-1.5 text-[11px] font-bold leading-[18px] text-warning-text">{it.count}</span>}
+        </Link>
+      ))}
     </div>
   );
 }
