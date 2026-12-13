@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
+import { Route as PublicBusinessRouteImport } from './routes/_public/business'
+import { Route as PublicIndividualRouteImport } from './routes/_public/individual'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
 import { Route as DemoModuleSubRouteImport } from './routes/demo/$module.$sub'
 import { Route as DemoAccountingEntryRouteImport } from './routes/demo/accounting.entry'
@@ -40,6 +42,16 @@ const DemoRoute = DemoRouteImport.update({
 const PublicIndexRoute = PublicIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicBusinessRoute = PublicBusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicIndividualRoute = PublicIndividualRouteImport.update({
+  id: '/individual',
+  path: '/individual',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicLoginRoute = PublicLoginRouteImport.update({
@@ -121,6 +133,8 @@ const DemoYearendProgressRoute = DemoYearendProgressRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
   '/demo': typeof DemoRouteWithChildren
+  '/business': typeof PublicBusinessRoute
+  '/individual': typeof PublicIndividualRoute
   '/login': typeof PublicLoginRoute
   '/demo/$module/$sub': typeof DemoModuleSubRoute
   '/demo/accounting/entry': typeof DemoAccountingEntryRoute
@@ -139,6 +153,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/demo': typeof DemoRouteWithChildren
+  '/business': typeof PublicBusinessRoute
+  '/individual': typeof PublicIndividualRoute
   '/login': typeof PublicLoginRoute
   '/': typeof PublicIndexRoute
   '/demo/$module/$sub': typeof DemoModuleSubRoute
@@ -160,6 +176,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_public': typeof PublicRouteWithChildren
   '/demo': typeof DemoRouteWithChildren
+  '/_public/business': typeof PublicBusinessRoute
+  '/_public/individual': typeof PublicIndividualRoute
   '/_public/login': typeof PublicLoginRoute
   '/_public/': typeof PublicIndexRoute
   '/demo/$module/$sub': typeof DemoModuleSubRoute
@@ -182,6 +200,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/demo'
+    | '/business'
+    | '/individual'
     | '/login'
     | '/demo/$module/$sub'
     | '/demo/accounting/entry'
@@ -200,6 +220,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/demo'
+    | '/business'
+    | '/individual'
     | '/login'
     | '/'
     | '/demo/$module/$sub'
@@ -220,6 +242,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_public'
     | '/demo'
+    | '/_public/business'
+    | '/_public/individual'
     | '/_public/login'
     | '/_public/'
     | '/demo/$module/$sub'
@@ -264,6 +288,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof PublicIndexRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/business': {
+      id: '/_public/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof PublicBusinessRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/individual': {
+      id: '/_public/individual'
+      path: '/individual'
+      fullPath: '/individual'
+      preLoaderRoute: typeof PublicIndividualRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/login': {
@@ -375,11 +413,15 @@ declare module '@tanstack/react-router' {
 }
 
 interface PublicRouteChildren {
+  PublicBusinessRoute: typeof PublicBusinessRoute
+  PublicIndividualRoute: typeof PublicIndividualRoute
   PublicLoginRoute: typeof PublicLoginRoute
   PublicIndexRoute: typeof PublicIndexRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
+  PublicBusinessRoute: PublicBusinessRoute,
+  PublicIndividualRoute: PublicIndividualRoute,
   PublicLoginRoute: PublicLoginRoute,
   PublicIndexRoute: PublicIndexRoute,
 }

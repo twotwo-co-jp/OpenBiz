@@ -17,10 +17,10 @@ function PublicLayout() {
             <img src="/logo-mark.svg" alt="" className="size-9" />
             <span>Open<span className="text-primary">Biz</span></span>
           </Link>
-          <nav aria-label="ページ内リンク" className="ml-4 flex gap-5 text-[13.5px] font-semibold text-text-muted max-md:hidden">
-            <a href="/#features" className="hover:text-text">特長</a>
-            <a href="/#modules" className="hover:text-text">機能</a>
-            <a href="/#status" className="hover:text-text">開発状況</a>
+          <nav aria-label="対象別ページ" className="ml-4 flex gap-5 text-[13.5px] font-semibold text-text-muted max-md:hidden">
+            <Link to="/individual" activeProps={{ className: "text-text" }} className="hover:text-text">個人事業主の方</Link>
+            <Link to="/business" activeProps={{ className: "text-text" }} className="hover:text-text">会社・法人の方</Link>
+            <Link to="/" hash="status" className="hover:text-text">開発状況</Link>
           </nav>
           <div className="ml-auto flex gap-2">
             <Link to="/login" className={`${btnSecondary} max-sm:hidden`}>ログイン</Link>
