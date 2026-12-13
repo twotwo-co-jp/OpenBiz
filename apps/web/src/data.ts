@@ -1,6 +1,7 @@
 // すべて架空のサンプルデータ。
 export type InvStatus = "draft" | "sent" | "paid" | "overdue";
-export interface Invoice { no: string; client: string; issue: string; due: string; status: InvStatus; items: { name: string; qty: number; unit: string; price: number; tax: 8 | 10 }[] }
+/** withholding: 報酬から源泉徴収される請求。qualified が false のものは、適格請求書(インボイス)ではない請求書(免税事業者・登録前)。 */
+export interface Invoice { no: string; client: string; issue: string; due: string; status: InvStatus; withholding?: boolean; qualified?: boolean; items: { name: string; qty: number; unit: string; price: number; tax: 8 | 10 }[] }
 export const INVOICES: Invoice[] = [
   { no: "INV-2026-0142", client: "株式会社青葉システム", issue: "2026/12/01", due: "2026/12/31", status: "sent", items: [{ name: "システム開発支援(11月分)", qty: 1, unit: "式", price: 880000, tax: 10 }, { name: "保守サポート(11月分)", qty: 1, unit: "式", price: 110000, tax: 10 }] },
   { no: "INV-2026-0141", client: "港北フーズ株式会社", issue: "2026/12/01", due: "2026/12/31", status: "sent", items: [{ name: "受発注システム利用料(11月分)", qty: 1, unit: "式", price: 165000, tax: 10 }, { name: "食品サンプル一式", qty: 20, unit: "セット", price: 2400, tax: 8 }] },
@@ -8,6 +9,14 @@ export const INVOICES: Invoice[] = [
   { no: "INV-2026-0139", client: "合同会社つばめ企画", issue: "2026/11/15", due: "2026/12/15", status: "overdue", items: [{ name: "Webサイト改修", qty: 1, unit: "式", price: 440000, tax: 10 }, { name: "撮影・素材費", qty: 1, unit: "式", price: 55000, tax: 10 }] },
   { no: "INV-2026-0143", client: "株式会社青葉システム", issue: "2026/12/10", due: "2027/01/31", status: "draft", items: [{ name: "システム開発支援(12月分)", qty: 1, unit: "式", price: 880000, tax: 10 }] },
   { no: "INV-2026-0135", client: "さくら税理士法人", issue: "2026/10/31", due: "2026/11/30", status: "paid", items: [{ name: "顧問先向け研修講師料", qty: 2, unit: "回", price: 60000, tax: 10 }] },
+];
+export const INVOICES_INDIVIDUAL: Invoice[] = [
+  { no: "INV-2026-0143", client: "株式会社青葉システム", issue: "2026/12/10", due: "2027/01/31", status: "draft", withholding: true, items: [{ name: "ランディングページ デザイン制作", qty: 1, unit: "式", price: 180000, tax: 10 }, { name: "デザイン修正対応", qty: 4, unit: "時間", price: 6000, tax: 10 }] },
+  { no: "INV-2026-0142", client: "株式会社青葉システム", issue: "2026/12/01", due: "2026/12/31", status: "sent", withholding: true, items: [{ name: "バナー制作(11月分)", qty: 5, unit: "点", price: 28000, tax: 10 }] },
+  { no: "INV-2026-0141", client: "港北フーズ株式会社", issue: "2026/12/01", due: "2026/12/31", status: "sent", withholding: true, items: [{ name: "パッケージデザイン", qty: 1, unit: "式", price: 220000, tax: 10 }, { name: "印刷用データ作成", qty: 1, unit: "式", price: 15000, tax: 10 }] },
+  { no: "INV-2026-0139", client: "合同会社みなと", issue: "2026/11/10", due: "2026/12/10", status: "overdue", items: [{ name: "ロゴデザイン制作", qty: 1, unit: "式", price: 150000, tax: 10 }] },
+  { no: "INV-2026-0138", client: "さくら税理士法人", issue: "2026/10/31", due: "2026/11/30", status: "paid", withholding: true, items: [{ name: "名刺・封筒デザイン", qty: 1, unit: "式", price: 66000, tax: 10 }] },
+  { no: "INV-2026-0128", client: "田中商店", issue: "2026/08/31", due: "2026/09/30", status: "paid", qualified: false, items: [{ name: "チラシデザイン(登録前の取引)", qty: 1, unit: "式", price: 50000, tax: 10 }] },
 ];
 export const INV_STATUS: Record<InvStatus, [string, "gray" | "blue" | "green" | "red"]> = {
   draft: ["下書き", "gray"], sent: ["送付済み・入金待ち", "blue"], paid: ["入金済み", "green"], overdue: ["期日超過", "red"],

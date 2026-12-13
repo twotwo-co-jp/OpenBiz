@@ -3,7 +3,7 @@ import { app } from "../lib/app-state";
 import { usePrefs } from "../lib/prefs";
 import { toast } from "../lib/toast";
 import { Mascot } from "../components/Mascot";
-import { Badge, Btn, Card, LinkBtn } from "../components/ui";
+import { Badge, Btn, Card, LinkBtn, btnPrimary } from "../components/ui";
 import { HOME_DATA, type HomeData } from "./home-data";
 import { PROFILES } from "../lib/demo-profile";
 import { BookOpen, Check, FileText, Sparkles } from "lucide-react";
@@ -34,7 +34,7 @@ export function Home() {
             </p>
             <div className="mt-4 flex gap-2">
               <LinkBtn to={["accounting", "entry"]}><BookOpen size={16} />仕訳を入力する</LinkBtn>
-              <LinkBtn to={["invoicing", "invoices"]} primary><FileText size={16} />請求書を作成する</LinkBtn>
+              <Link to="/demo/invoicing/invoices/new" className={btnPrimary}><FileText size={16} />請求書を作成する</Link>
             </div>
           </div>
           {!hideBiz && !(allDone && !guideDismissed) && <div className="ml-auto flex items-center gap-3.5 max-md:hidden">

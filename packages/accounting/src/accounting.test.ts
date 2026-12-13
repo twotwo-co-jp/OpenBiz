@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkJournal, reverseJournal, taxByRate, totalWithTax, type JournalDraft } from "./index";
+import { checkJournal, reverseJournal, taxByRate, totalWithTax, withholdingTax, type JournalDraft } from "./index";
 
 const base: JournalDraft = {
   date: "2026-12-13",
@@ -75,5 +75,23 @@ describe("taxByRate", () => {
       { rate: 8, base: 48000, tax: 3840 },
     ]);
     expect(totalWithTax(lines)).toBe(165000 + 16500 + 48000 + 3840);
+  });
+});
+
+describe("withholdingTax", () => {
+  it("100万円以下は 10.21%、1円未満は切り捨て", () => {
+    expect(withholdingTax(100000)).toBe(10210);
+    expect(withholdingTax(880000)).toBe(89848); // 880,000 × 10.21% = 89,848
+    expect(withholdingTax(333333)).toBe(34033); // 34,033.26… → 切り捨て
+  });
+  it("ちょうど 100万円は 102,100 円", () => expect(withholdingTax(1_000_000)).toBe(102100));
+  it("100万円を超える部分は 20.42%", () => {
+    expect(withholdingTax(1_100_000)).toBe(102100 + 20420); // 超過 10万円 × 20.42%
+    expect(withholdingTax(1_000_001)).toBe(102100); // 超過 1円 × 20.42% = 0.2042 → 切り捨て
+  });
+  it("0 円は 0 円", () => expect(withholdingTax(0)).toBe(0));
+  it("整数でない・負の金額は受け付けない", () => {
+    expect(() => withholdingTax(-1)).toThrow(RangeError);
+    expect(() => withholdingTax(100.5)).toThrow(RangeError);
   });
 });

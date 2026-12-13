@@ -30,6 +30,7 @@ import { Route as DemoPayrollCalcRouteImport } from './routes/demo/payroll.calc'
 import { Route as DemoPurchasingScheduleRouteImport } from './routes/demo/purchasing.schedule'
 import { Route as DemoSettingsBasicRouteImport } from './routes/demo/settings.basic'
 import { Route as DemoYearendProgressRouteImport } from './routes/demo/yearend.progress'
+import { Route as DemoInvoicingInvoicesNewRouteImport } from './routes/demo/invoicing.invoices_.new'
 
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
@@ -135,6 +136,12 @@ const DemoYearendProgressRoute = DemoYearendProgressRouteImport.update({
   path: '/yearend/progress',
   getParentRoute: () => DemoRoute,
 } as any)
+const DemoInvoicingInvoicesNewRoute =
+  DemoInvoicingInvoicesNewRouteImport.update({
+    id: '/invoicing/invoices_/new',
+    path: '/invoicing/invoices/new',
+    getParentRoute: () => DemoRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/demo/purchasing/schedule': typeof DemoPurchasingScheduleRoute
   '/demo/settings/basic': typeof DemoSettingsBasicRoute
   '/demo/yearend/progress': typeof DemoYearendProgressRoute
+  '/demo/invoicing/invoices/new': typeof DemoInvoicingInvoicesNewRoute
 }
 export interface FileRoutesByTo {
   '/demo': typeof DemoRouteWithChildren
@@ -179,6 +187,7 @@ export interface FileRoutesByTo {
   '/demo/purchasing/schedule': typeof DemoPurchasingScheduleRoute
   '/demo/settings/basic': typeof DemoSettingsBasicRoute
   '/demo/yearend/progress': typeof DemoYearendProgressRoute
+  '/demo/invoicing/invoices/new': typeof DemoInvoicingInvoicesNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -203,6 +212,7 @@ export interface FileRoutesById {
   '/demo/purchasing/schedule': typeof DemoPurchasingScheduleRoute
   '/demo/settings/basic': typeof DemoSettingsBasicRoute
   '/demo/yearend/progress': typeof DemoYearendProgressRoute
+  '/demo/invoicing/invoices_/new': typeof DemoInvoicingInvoicesNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/demo/purchasing/schedule'
     | '/demo/settings/basic'
     | '/demo/yearend/progress'
+    | '/demo/invoicing/invoices/new'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/demo'
@@ -249,6 +260,7 @@ export interface FileRouteTypes {
     | '/demo/purchasing/schedule'
     | '/demo/settings/basic'
     | '/demo/yearend/progress'
+    | '/demo/invoicing/invoices/new'
   id:
     | '__root__'
     | '/_public'
@@ -272,6 +284,7 @@ export interface FileRouteTypes {
     | '/demo/purchasing/schedule'
     | '/demo/settings/basic'
     | '/demo/yearend/progress'
+    | '/demo/invoicing/invoices_/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -428,6 +441,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoYearendProgressRouteImport
       parentRoute: typeof DemoRoute
     }
+    '/demo/invoicing/invoices_/new': {
+      id: '/demo/invoicing/invoices_/new'
+      path: '/invoicing/invoices/new'
+      fullPath: '/demo/invoicing/invoices/new'
+      preLoaderRoute: typeof DemoInvoicingInvoicesNewRouteImport
+      parentRoute: typeof DemoRoute
+    }
   }
 }
 
@@ -464,6 +484,7 @@ interface DemoRouteChildren {
   DemoPurchasingScheduleRoute: typeof DemoPurchasingScheduleRoute
   DemoSettingsBasicRoute: typeof DemoSettingsBasicRoute
   DemoYearendProgressRoute: typeof DemoYearendProgressRoute
+  DemoInvoicingInvoicesNewRoute: typeof DemoInvoicingInvoicesNewRoute
 }
 
 const DemoRouteChildren: DemoRouteChildren = {
@@ -482,6 +503,7 @@ const DemoRouteChildren: DemoRouteChildren = {
   DemoPurchasingScheduleRoute: DemoPurchasingScheduleRoute,
   DemoSettingsBasicRoute: DemoSettingsBasicRoute,
   DemoYearendProgressRoute: DemoYearendProgressRoute,
+  DemoInvoicingInvoicesNewRoute: DemoInvoicingInvoicesNewRoute,
 }
 
 const DemoRouteWithChildren = DemoRoute._addFileChildren(DemoRouteChildren)
