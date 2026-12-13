@@ -1,4 +1,4 @@
-import { createStore } from "../lib/store";
+import { createStore } from "@openbiz/ui";
 import { AUDIT, NOTICES, TENANTS, type AuditEntry, type Notice, type Tenant } from "./data";
 
 /** 運営画面のメモリ状態(プロトタイプ)。実際には API と監査ログ用のテーブルに置き換える。 */

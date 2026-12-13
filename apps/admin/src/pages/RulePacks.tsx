@@ -1,6 +1,6 @@
-import { Badge, Card, Sub, Tbl } from "../components/ui";
-import { Page } from "../components/Page";
-import { RULE_PACKS, RULE_STATUS } from "./data";
+import { Badge, Card, Sub, Tbl } from "@openbiz/ui";
+import { Page } from "@openbiz/ui";
+import { RULE_PACKS, RULE_STATUS } from "../lib/data";
 
 export function RulePacks() {
   return (

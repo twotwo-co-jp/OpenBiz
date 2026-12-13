@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { toast } from "../lib/toast";
-import { Badge, Btn, Card, Field, Sub, inputCls } from "../components/ui";
-import { Page } from "../components/Page";
-import { admin, logAudit } from "./state";
-import type { Notice } from "./data";
+import { toast } from "@openbiz/ui";
+import { Badge, Btn, Card, Field, Sub, inputCls } from "@openbiz/ui";
+import { Page } from "@openbiz/ui";
+import { admin, logAudit } from "../lib/state";
+import type { Notice } from "../lib/data";
 
 export function Notices() {
   const { notices } = admin.use();

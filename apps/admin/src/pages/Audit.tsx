@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Card, Sub, Tbl, inputCls } from "../components/ui";
-import { Page } from "../components/Page";
-import { admin } from "./state";
+import { Card, Sub, Tbl, inputCls } from "@openbiz/ui";
+import { Page } from "@openbiz/ui";
+import { admin } from "../lib/state";
 
 export function Audit() {
   const { audit } = admin.use();

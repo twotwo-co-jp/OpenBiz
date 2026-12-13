@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Building2, ShieldAlert, UserCheck, UserPlus } from "lucide-react";
-import { Badge, Card, Kpi, Sub } from "../components/ui";
-import { Page } from "../components/Page";
-import { admin } from "./state";
-import { HEALTH, NEW_TENANTS_PER_MONTH, RULE_PACKS, RULE_STATUS } from "./data";
+import { Badge, Card, Kpi, Sub } from "@openbiz/ui";
+import { Page } from "@openbiz/ui";
+import { admin } from "../lib/state";
+import { HEALTH, NEW_TENANTS_PER_MONTH, RULE_PACKS, RULE_STATUS } from "../lib/data";
 
 export function Dashboard() {
   const { tenants, audit } = admin.use();
@@ -19,7 +19,7 @@ export function Dashboard() {
         <Kpi label="利用中の事業所" value={`${live.length}`} note={<span className="text-text-muted">解約済みを除く {tenants.length - 1} 件中</span>} icon={Building2} color="module-home" />
         <Kpi label="利用中のユーザー" value={`${users}`} note={<span className="text-text-muted">利用中・お試し中の事業所の合計</span>} icon={UserCheck} color="module-accounting" />
         <Kpi label="今月の新規事業所" value={`${thisMonth}`} note={<span className="text-text-muted">12月</span>} icon={UserPlus} color="module-invoicing" />
-        <Kpi label="停止中の事業所" value={`${suspended}`} note={<Link to="/admin/tenants" className="font-semibold text-primary underline">事業所の一覧へ</Link>} icon={ShieldAlert} color="module-yearend" />
+        <Kpi label="停止中の事業所" value={`${suspended}`} note={<Link to="/tenants" className="font-semibold text-primary underline">事業所の一覧へ</Link>} icon={ShieldAlert} color="module-yearend" />
       </div>
 
       <div className="mt-4 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-4 max-xl:grid-cols-1">
@@ -34,7 +34,7 @@ export function Dashboard() {
             ))}
           </div>
         </Card>
-        <Card title="システムの状態" right={<Link to="/admin/$sub" params={{ sub: "system" }} className="text-xs font-semibold text-text-muted underline">詳しく</Link>}>
+        <Card title="システムの状態" right={<Link to="/$sub" params={{ sub: "system" }} className="text-xs font-semibold text-text-muted underline">詳しく</Link>}>
           <ul className="m-0 list-none p-0">
             {HEALTH.map((h) => (
               <li key={h.name} className="flex items-center gap-3 border-b border-border px-5 py-3 text-[13.5px] last:border-0">
@@ -47,7 +47,7 @@ export function Dashboard() {
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-4 max-xl:grid-cols-1">
-        <Card title="規則パックの配信" right={<Link to="/admin/rule-packs" className="text-xs font-semibold text-text-muted underline">一覧へ</Link>}>
+        <Card title="規則パックの配信" right={<Link to="/rule-packs" className="text-xs font-semibold text-text-muted underline">一覧へ</Link>}>
           <ul className="m-0 list-none p-0">
             {RULE_PACKS.filter((r) => r.status !== "retired").map((r) => {
               const [label, tone] = RULE_STATUS[r.status];
@@ -60,7 +60,7 @@ export function Dashboard() {
             })}
           </ul>
         </Card>
-        <Card title="最近の運営操作" right={<Link to="/admin/audit" className="text-xs font-semibold text-text-muted underline">監査ログへ</Link>}>
+        <Card title="最近の運営操作" right={<Link to="/audit" className="text-xs font-semibold text-text-muted underline">監査ログへ</Link>}>
           <ul className="m-0 list-none p-0">
             {audit.slice(0, 5).map((a, i) => (
               <li key={i} className="border-b border-border px-5 py-3 text-[13.5px] last:border-0">

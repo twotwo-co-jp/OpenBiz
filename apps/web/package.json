@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@openbiz/accounting": "workspace:*",
+    "@openbiz/ui": "workspace:*",
     "@tanstack/react-router": "^1.130.0",
     "lucide-react": "^1.91.0",
     "react": "^19.1.0",

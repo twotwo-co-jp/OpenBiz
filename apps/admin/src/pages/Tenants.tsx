@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { toast } from "../lib/toast";
-import { Badge, Btn, Card, Seg, Sub, Tbl, inputCls } from "../components/ui";
-import { Page } from "../components/Page";
-import { admin, logAudit } from "./state";
-import { TENANT_STATUS, type Tenant, type TenantStatus } from "./data";
+import { toast } from "@openbiz/ui";
+import { Badge, Btn, Card, Seg, Sub, Tbl, inputCls } from "@openbiz/ui";
+import { Page } from "@openbiz/ui";
+import { admin, logAudit } from "../lib/state";
+import { TENANT_STATUS, type Tenant, type TenantStatus } from "../lib/data";
 
 const FILTERS: [TenantStatus | "all", string][] = [["all", "すべて"], ["active", "利用中"], ["trial", "お試し中"], ["suspended", "停止中"], ["closed", "解約済み"]];
 

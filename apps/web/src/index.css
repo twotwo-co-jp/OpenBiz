@@ -1,30 +1,4 @@
 @import "tailwindcss";
-@import "./theme.generated.css";
-
-:root { --row-h: var(--spacing-density-standard-table-row-height); --field-h: var(--spacing-density-standard-input-height); }
-[data-density="compact"] { --row-h: var(--spacing-density-compact-table-row-height); --field-h: var(--spacing-density-compact-input-height); }
-
-html, body, #root { height: 100%; }
-body { margin: 0; background: var(--color-background); color: var(--color-text); font: 14px/1.65 var(--font-body); }
-:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-.num { font-variant-numeric: tabular-nums; text-align: right; }
-
-:root { --shadow: 0 4px 18px rgba(150,105,40,.09), 0 1px 4px rgba(150,105,40,.06); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --shadow: 0 4px 18px rgba(0,0,0,.32); } }
-:root[data-theme="dark"] { --shadow: 0 4px 18px rgba(0,0,0,.32); }
-.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); box-shadow: var(--shadow); }
-/* 作業台レイヤーは平らに(DESIGN.md: workbench rules) */
-.workbench .card { box-shadow: none; }
-
-.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.tbl th { text-align: left; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; color: var(--color-text-muted); padding: 10px 16px; border-bottom: 1px solid var(--color-border); white-space: nowrap; background: var(--color-surface-muted); }
-.tbl td { padding: 6px 16px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
-.tbl tbody tr { height: var(--row-h); }
-.tbl tbody tr:last-child td { border-bottom: 0; }
-.tbl tr.click { cursor: pointer; }
-.tbl tr.click:hover td { background: var(--color-surface-muted); }
-.tbl tr.sel td { background: var(--color-brand-soft); }
-.tbl th.num, .tbl td.num { text-align: right; }
-.tbl tfoot td { font-weight: 700; background: var(--color-surface-muted); border-top: 1px solid var(--color-border-strong); border-bottom: 0; }
-.tbl td.num { white-space: nowrap; }
+/* 共通の部品(packages/ui)で使うクラスも、Tailwind に拾わせる */
+@source "../../../packages/ui/src";
+@import "../../../packages/ui/src/styles.css";

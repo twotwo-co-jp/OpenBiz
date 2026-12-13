@@ -1,0 +1,4 @@
+@import "tailwindcss";
+/* 共通の部品(packages/ui)で使うクラスも、Tailwind に拾わせる */
+@source "../../../packages/ui/src";
+@import "../../../packages/ui/src/styles.css";

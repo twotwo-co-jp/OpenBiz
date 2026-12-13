@@ -10,19 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PublicRouteImport } from './routes/_public'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicBusinessRouteImport } from './routes/_public/business'
 import { Route as PublicIndividualRouteImport } from './routes/_public/individual'
 import { Route as PublicLoginRouteImport } from './routes/_public/login'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
-import { Route as AdminSubRouteImport } from './routes/admin/$sub'
-import { Route as AdminAuditRouteImport } from './routes/admin/audit'
-import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
-import { Route as AdminNoticesRouteImport } from './routes/admin/notices'
-import { Route as AdminRulePacksRouteImport } from './routes/admin/rule-packs'
-import { Route as AdminTenantsRouteImport } from './routes/admin/tenants'
 import { Route as DemoModuleSubRouteImport } from './routes/demo/$module.$sub'
 import { Route as DemoAccountingEntryRouteImport } from './routes/demo/accounting.entry'
 import { Route as DemoAttendanceDailyRouteImport } from './routes/demo/attendance.daily'
@@ -42,11 +34,6 @@ import { Route as DemoInvoicingInvoicesNewRouteImport } from './routes/demo/invo
 
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoRoute = DemoRouteImport.update({
@@ -73,41 +60,6 @@ const PublicLoginRoute = PublicLoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => PublicRoute,
-} as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminSubRoute = AdminSubRouteImport.update({
-  id: '/$sub',
-  path: '/$sub',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminAuditRoute = AdminAuditRouteImport.update({
-  id: '/audit',
-  path: '/audit',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminDashboardRoute = AdminDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminNoticesRoute = AdminNoticesRouteImport.update({
-  id: '/notices',
-  path: '/notices',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminRulePacksRoute = AdminRulePacksRouteImport.update({
-  id: '/rule-packs',
-  path: '/rule-packs',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminTenantsRoute = AdminTenantsRouteImport.update({
-  id: '/tenants',
-  path: '/tenants',
-  getParentRoute: () => AdminRoute,
 } as any)
 const DemoModuleSubRoute = DemoModuleSubRouteImport.update({
   id: '/$module/$sub',
@@ -193,18 +145,10 @@ const DemoInvoicingInvoicesNewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
-  '/admin': typeof AdminRouteWithChildren
   '/demo': typeof DemoRouteWithChildren
   '/business': typeof PublicBusinessRoute
   '/individual': typeof PublicIndividualRoute
   '/login': typeof PublicLoginRoute
-  '/admin/$sub': typeof AdminSubRoute
-  '/admin/audit': typeof AdminAuditRoute
-  '/admin/dashboard': typeof AdminDashboardRoute
-  '/admin/notices': typeof AdminNoticesRoute
-  '/admin/rule-packs': typeof AdminRulePacksRoute
-  '/admin/tenants': typeof AdminTenantsRoute
-  '/admin/': typeof AdminIndexRoute
   '/demo/$module/$sub': typeof DemoModuleSubRoute
   '/demo/accounting/entry': typeof DemoAccountingEntryRoute
   '/demo/attendance/daily': typeof DemoAttendanceDailyRoute
@@ -227,14 +171,7 @@ export interface FileRoutesByTo {
   '/business': typeof PublicBusinessRoute
   '/individual': typeof PublicIndividualRoute
   '/login': typeof PublicLoginRoute
-  '/admin/$sub': typeof AdminSubRoute
-  '/admin/audit': typeof AdminAuditRoute
-  '/admin/dashboard': typeof AdminDashboardRoute
-  '/admin/notices': typeof AdminNoticesRoute
-  '/admin/rule-packs': typeof AdminRulePacksRoute
-  '/admin/tenants': typeof AdminTenantsRoute
   '/': typeof PublicIndexRoute
-  '/admin': typeof AdminIndexRoute
   '/demo/$module/$sub': typeof DemoModuleSubRoute
   '/demo/accounting/entry': typeof DemoAccountingEntryRoute
   '/demo/attendance/daily': typeof DemoAttendanceDailyRoute
@@ -255,19 +192,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_public': typeof PublicRouteWithChildren
-  '/admin': typeof AdminRouteWithChildren
   '/demo': typeof DemoRouteWithChildren
   '/_public/business': typeof PublicBusinessRoute
   '/_public/individual': typeof PublicIndividualRoute
   '/_public/login': typeof PublicLoginRoute
-  '/admin/$sub': typeof AdminSubRoute
-  '/admin/audit': typeof AdminAuditRoute
-  '/admin/dashboard': typeof AdminDashboardRoute
-  '/admin/notices': typeof AdminNoticesRoute
-  '/admin/rule-packs': typeof AdminRulePacksRoute
-  '/admin/tenants': typeof AdminTenantsRoute
   '/_public/': typeof PublicIndexRoute
-  '/admin/': typeof AdminIndexRoute
   '/demo/$module/$sub': typeof DemoModuleSubRoute
   '/demo/accounting/entry': typeof DemoAccountingEntryRoute
   '/demo/attendance/daily': typeof DemoAttendanceDailyRoute
@@ -289,18 +218,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
     | '/demo'
     | '/business'
     | '/individual'
     | '/login'
-    | '/admin/$sub'
-    | '/admin/audit'
-    | '/admin/dashboard'
-    | '/admin/notices'
-    | '/admin/rule-packs'
-    | '/admin/tenants'
-    | '/admin/'
     | '/demo/$module/$sub'
     | '/demo/accounting/entry'
     | '/demo/attendance/daily'
@@ -323,14 +244,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/individual'
     | '/login'
-    | '/admin/$sub'
-    | '/admin/audit'
-    | '/admin/dashboard'
-    | '/admin/notices'
-    | '/admin/rule-packs'
-    | '/admin/tenants'
     | '/'
-    | '/admin'
     | '/demo/$module/$sub'
     | '/demo/accounting/entry'
     | '/demo/attendance/daily'
@@ -350,19 +264,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_public'
-    | '/admin'
     | '/demo'
     | '/_public/business'
     | '/_public/individual'
     | '/_public/login'
-    | '/admin/$sub'
-    | '/admin/audit'
-    | '/admin/dashboard'
-    | '/admin/notices'
-    | '/admin/rule-packs'
-    | '/admin/tenants'
     | '/_public/'
-    | '/admin/'
     | '/demo/$module/$sub'
     | '/demo/accounting/entry'
     | '/demo/attendance/daily'
@@ -383,7 +289,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   PublicRoute: typeof PublicRouteWithChildren
-  AdminRoute: typeof AdminRouteWithChildren
   DemoRoute: typeof DemoRouteWithChildren
 }
 
@@ -394,13 +299,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof PublicRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo': {
@@ -437,55 +335,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/login'
       preLoaderRoute: typeof PublicLoginRouteImport
       parentRoute: typeof PublicRoute
-    }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/$sub': {
-      id: '/admin/$sub'
-      path: '/$sub'
-      fullPath: '/admin/$sub'
-      preLoaderRoute: typeof AdminSubRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/audit': {
-      id: '/admin/audit'
-      path: '/audit'
-      fullPath: '/admin/audit'
-      preLoaderRoute: typeof AdminAuditRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/dashboard': {
-      id: '/admin/dashboard'
-      path: '/dashboard'
-      fullPath: '/admin/dashboard'
-      preLoaderRoute: typeof AdminDashboardRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/notices': {
-      id: '/admin/notices'
-      path: '/notices'
-      fullPath: '/admin/notices'
-      preLoaderRoute: typeof AdminNoticesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/rule-packs': {
-      id: '/admin/rule-packs'
-      path: '/rule-packs'
-      fullPath: '/admin/rule-packs'
-      preLoaderRoute: typeof AdminRulePacksRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/tenants': {
-      id: '/admin/tenants'
-      path: '/tenants'
-      fullPath: '/admin/tenants'
-      preLoaderRoute: typeof AdminTenantsRouteImport
-      parentRoute: typeof AdminRoute
     }
     '/demo/$module/$sub': {
       id: '/demo/$module/$sub'
@@ -619,28 +468,6 @@ const PublicRouteChildren: PublicRouteChildren = {
 const PublicRouteWithChildren =
   PublicRoute._addFileChildren(PublicRouteChildren)
 
-interface AdminRouteChildren {
-  AdminSubRoute: typeof AdminSubRoute
-  AdminAuditRoute: typeof AdminAuditRoute
-  AdminDashboardRoute: typeof AdminDashboardRoute
-  AdminNoticesRoute: typeof AdminNoticesRoute
-  AdminRulePacksRoute: typeof AdminRulePacksRoute
-  AdminTenantsRoute: typeof AdminTenantsRoute
-  AdminIndexRoute: typeof AdminIndexRoute
-}
-
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminSubRoute: AdminSubRoute,
-  AdminAuditRoute: AdminAuditRoute,
-  AdminDashboardRoute: AdminDashboardRoute,
-  AdminNoticesRoute: AdminNoticesRoute,
-  AdminRulePacksRoute: AdminRulePacksRoute,
-  AdminTenantsRoute: AdminTenantsRoute,
-  AdminIndexRoute: AdminIndexRoute,
-}
-
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
-
 interface DemoRouteChildren {
   DemoModuleSubRoute: typeof DemoModuleSubRoute
   DemoAccountingEntryRoute: typeof DemoAccountingEntryRoute
@@ -683,7 +510,6 @@ const DemoRouteWithChildren = DemoRoute._addFileChildren(DemoRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   PublicRoute: PublicRouteWithChildren,
-  AdminRoute: AdminRouteWithChildren,
   DemoRoute: DemoRouteWithChildren,
 }
 export const routeTree = rootRouteImport

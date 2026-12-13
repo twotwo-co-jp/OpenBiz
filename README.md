@@ -4,18 +4,20 @@
 
 ## 構成
 
-- `apps/web` — React SPA (Vite)
+- `apps/web` — お客様向けの React SPA (Vite)。紹介ページ・デモ
+- `apps/admin` — 運営者(プラットフォーム管理者)用の React SPA。web とは別アプリ・別デプロイ(試作)
 - `apps/server` — Hono API
+- `packages/ui` — web と admin で共有する UI 部品・テーマ CSS
 - `packages/accounting` — 仕訳・貸借検証などの純粋ロジック(DB 非依存)
 
 ## 開発
 
 ```sh
 pnpm install
-pnpm dev        # web: :5173 / server: :8787
+pnpm dev        # web: :5173 / admin: :5174 / server: :8787
 pnpm test
 pnpm design:lint
-pnpm design:theme   # DESIGN.md から apps/web/src/theme.generated.css を再生成
+pnpm design:theme   # DESIGN.md から packages/ui/src/theme.generated.css を再生成
 ```
 
 ## 貢献
