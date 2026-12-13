@@ -2,12 +2,13 @@ import { useSyncExternalStore } from "react";
 
 export type ThemeMode = "system" | "light" | "dark";
 export type Density = "standard" | "compact";
-interface Prefs { theme: ThemeMode; density: Density | null; hideBiz: boolean }
+import type { DemoView } from "../modules";
+interface Prefs { theme: ThemeMode; density: Density | null; hideBiz: boolean; view: DemoView }
 
 const KEY = "openbiz.prefs";
 let prefs: Prefs = (() => {
-  try { return { theme: "system", density: null, hideBiz: false, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; }
-  catch { return { theme: "system", density: null, hideBiz: false }; }
+  try { return { theme: "system", density: null, hideBiz: false, view: "full", ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; }
+  catch { return { theme: "system", density: null, hideBiz: false, view: "full" }; }
 })();
 const subs = new Set<() => void>();
 

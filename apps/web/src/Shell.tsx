@@ -5,15 +5,16 @@ import { Bell, Menu, Search } from "lucide-react";
 import { Toaster, toast } from "./lib/toast";
 import { app } from "./lib/app-state";
 import { useNavigate } from "@tanstack/react-router";
-import { MODULES, findModule, firstSub } from "./modules";
+import { MODULES, findModule, firstSub, modulesFor } from "./modules";
 import { Seg } from "./components/ui";
 import { applyPrefs, setPrefs, usePrefs } from "./lib/prefs";
 import { UserMenu } from "./components/UserMenu";
 
 export function Shell() {
   const [, mid = "home", sid] = useLocation({ select: (l) => l.pathname.split("/").filter(Boolean) });
-  const mod = findModule(mid) ?? MODULES[0]!;
   const prefs = usePrefs();
+  const visible = modulesFor(prefs.view);
+  const mod = visible.find((m) => m.id === mid) ?? findModule(mid) ?? MODULES[0]!;
   const density = prefs.density ?? (mod.workbench ? "compact" : "standard");
   useEffect(() => applyPrefs(prefs, mod.workbench), [prefs, mod.workbench]);
   const [open, setOpen] = useState(false);
@@ -25,7 +26,7 @@ export function Shell() {
       {open && <div className="fixed inset-0 z-40 bg-black/45 md:hidden" onClick={() => setOpen(false)} />}
       <nav aria-label="モジュール" onClick={() => setOpen(false)} className={`${open ? "max-md:fixed max-md:left-0 max-md:z-50" : "max-md:hidden"} sticky top-0 flex h-screen flex-col items-center gap-0.5 overflow-y-auto border-r border-border bg-sidebar p-1.5`}>
         <img src="/logo-mark.svg" alt="OpenBiz" className="mb-2.5 size-10 shrink-0" />
-        {MODULES.map((m) => {
+        {visible.map((m) => {
           const on = m.id === mod.id;
           return (
             <Link key={m.id} to="/demo/$module/$sub" params={{ module: m.id, sub: firstSub(m).id }} aria-label={m.label} aria-current={on ? "page" : undefined}

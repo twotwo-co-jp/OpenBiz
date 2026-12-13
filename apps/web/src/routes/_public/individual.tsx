@@ -25,7 +25,7 @@ function Individual() {
         badge="個人事業主・フリーランスの方へ"
         title={<>請求書と領収書を、<br />ひとつの場所で。</>}
         lead="インボイス制度、電子帳簿保存法、源泉徴収。毎年のように変わる決まりごとを、むずかしい経理の言葉なしで済ませるための道具を作っています。"
-        actions={<><Link to="/demo/home/dashboard" className={btnPrimary}>デモを見る</Link><a href="#features" className={btnSecondary}>できること</a></>}
+        actions={<><Link to="/demo/home/dashboard" search={{ view: "individual" }} className={btnPrimary}>デモを見る</Link><a href="#features" className={btnSecondary}>できること</a></>}
         note="開発中です。デモの内容はすべて架空のサンプルで、入力しても保存されません。"
       />
 
@@ -55,7 +55,7 @@ function Individual() {
         <p className="m-0 text-xs leading-6 text-text-muted">OpenBiz は申告そのものを代行するものではありません。税務の判断が必要なときは、税理士などの専門家にご相談ください。</p>
       </Section>
 
-      <DemoCta title="まずは画面を触ってみてください" lead="使いにくいところや、ほしい機能を教えていただければ、これからの作り方に反映します。" />
+      <DemoCta view="individual" title="まずは画面を触ってみてください" lead="使いにくいところや、ほしい機能を教えていただければ、これからの作り方に反映します。" />
     </>
   );
 }

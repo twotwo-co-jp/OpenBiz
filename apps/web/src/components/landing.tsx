@@ -33,13 +33,13 @@ export function Section({ id, title, lead, tinted, children }: { id?: string; ti
   );
 }
 
-export function DemoCta({ title, lead }: { title: string; lead: string }) {
+export function DemoCta({ title, lead, view = "full" }: { title: string; lead: string; view?: "full" | "individual" }) {
   return (
     <section className="border-t border-border bg-surface-muted">
       <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center gap-6 px-5 py-12">
         <Mascot size={72} mood="happy" />
         <div><h2 className="m-0 text-xl font-bold">{title}</h2><p className="mb-0 mt-1 text-sm text-text-muted">{lead}</p></div>
-        <Link to="/demo/home/dashboard" className={`${btnPrimary} ml-auto`}>デモを見る</Link>
+        <Link to="/demo/home/dashboard" search={{ view }} className={`${btnPrimary} ml-auto`}>デモを見る</Link>
       </div>
     </section>
   );

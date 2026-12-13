@@ -19,7 +19,7 @@ function Business() {
         badge="会社・法人の方へ(構想)"
         title={<>会計から給与まで、<br />会社の事務をひとつに。</>}
         lead="OpenBiz が目指している全体の姿です。会計・請求・購買・経費・給与・年末調整・人事・勤怠・在庫・申告までを、ひとつのデータでつなぎます。いまは、まず個人事業主向けの機能から作っているため、こちらはその先の計画です。"
-        actions={<><Link to="/demo/home/dashboard" className={btnPrimary}>画面の試作を見る</Link><Link to="/individual" className={btnSecondary}>いま作っているもの</Link></>}
+        actions={<><Link to="/demo/home/dashboard" search={{ view: "full" }} className={btnPrimary}>画面の試作を見る</Link><Link to="/individual" className={btnSecondary}>いま作っているもの</Link></>}
         note="画面はすべて試作で、架空のサンプルです。実際の経理にはまだ使えません。"
         mood="think"
       />

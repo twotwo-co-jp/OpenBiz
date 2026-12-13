@@ -24,7 +24,7 @@ function PublicLayout() {
           </nav>
           <div className="ml-auto flex gap-2">
             <Link to="/login" className={`${btnSecondary} max-sm:hidden`}>ログイン</Link>
-            <Link to="/demo/home/dashboard" className={btnPrimary}>デモを見る</Link>
+            <Link to="/demo/home/dashboard" search={{ view: "full" }} className={btnPrimary}>デモを見る</Link>
           </div>
         </div>
       </header>

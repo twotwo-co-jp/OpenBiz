@@ -58,3 +58,21 @@ export const MODULES: Module[] = [
 
 export const findModule = (id: string) => MODULES.find((m) => m.id === id);
 export const firstSub = (m: Module) => m.groups.flatMap((g) => g.items).find((i) => i.id === m.def) ?? m.groups[0]!.items[0]!;
+
+/** デモの表示モード。full は全モジュール、individual は個人事業主向けに絞った表示。 */
+export type DemoView = "full" | "individual";
+/** 個人事業主向けに表示するモジュールと、(絞る場合は)その中の画面ID。 */
+const INDIVIDUAL: Record<string, true | string[]> = {
+  home: true, invoicing: true, documents: true, settings: true,
+  accounting: ["entry", "journal", "statements"],
+};
+export function modulesFor(view: DemoView): Module[] {
+  if (view === "full") return MODULES;
+  return MODULES.flatMap((m) => {
+    const rule = INDIVIDUAL[m.id];
+    if (!rule) return [];
+    if (rule === true) return [m];
+    const groups = m.groups.map((g) => ({ ...g, items: g.items.filter((i) => rule.includes(i.id)) })).filter((g) => g.items.length);
+    return [{ ...m, groups, def: undefined }];
+  });
+}

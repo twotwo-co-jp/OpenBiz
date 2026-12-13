@@ -23,7 +23,7 @@ function Login() {
         </label>
         <button type="submit" disabled className="inline-flex h-[var(--field-h)] cursor-not-allowed items-center justify-center rounded-full bg-surface-muted px-5 text-[13.5px] font-bold text-text-faint">ログイン(準備中)</button>
       </form>
-      <Link to="/demo/home/dashboard" className={btnPrimary}>デモを見る</Link>
+      <Link to="/demo/home/dashboard" search={{ view: "full" }} className={btnPrimary}>デモを見る</Link>
     </div>
   );
 }
