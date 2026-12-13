@@ -3,34 +3,21 @@ import { app } from "../lib/app-state";
 import { usePrefs } from "../lib/prefs";
 import { toast } from "../lib/toast";
 import { Mascot } from "../components/Mascot";
-import { Badge, Btn, Card, LinkBtn, type Tone } from "../components/ui";
-import { BookOpen, Check, FileText, Receipt, Sparkles, TrendingUp, Wallet, type LucideIcon } from "lucide-react";
-
-const yen = (n: number) => "¥" + n.toLocaleString("ja-JP");
-
-const KPIS: { label: string; value: string; note: string; tone: "up" | "down" | "muted"; icon: LucideIcon; color: string }[] = [
-  { label: "今月の売上", value: yen(2964000), note: "前月比 ▲4.2% 請求確定分", tone: "up", icon: TrendingUp, color: "module-invoicing" },
-  { label: "今月の経費", value: yen(2412800), note: "前月比 ▲1.8% 人件費含む", tone: "down", icon: Receipt, color: "module-expenses" },
-  { label: "営業利益(見込み)", value: yen(551200), note: "利益率 18.6%", tone: "up", icon: Sparkles, color: "module-accounting" },
-  { label: "現預金残高", value: yen(8473210), note: "普通預金 2口座 合計", tone: "muted", icon: Wallet, color: "module-home" },
-];
-const TASKS: { title: string; sub: string; due: string; tone: Tone }[] = [
-  { title: "請求書 INV-2026-0143 の送付", sub: "株式会社青葉システム", due: "12/15", tone: "blue" },
-  { title: "年末調整 申告書の回収", sub: "提出済み 6 / 8名", due: "12/18", tone: "amber" },
-  { title: "12月分 給与計算の確定", sub: "支給日 12/25 ・ 対象 8名", due: "12/20", tone: "amber" },
-  { title: "源泉所得税の納付(11月分)", sub: "納付特例 ・ 1/20 期限分と合算予定", due: "1/20", tone: "gray" },
-];
-const MONTHS = ["7月", "8月", "9月", "10月", "11月", "12月"];
-const SALES = [284, 301, 276, 342, 318, 296];
-const COSTS = [231, 238, 229, 254, 246, 241];
+import { Badge, Btn, Card, LinkBtn } from "../components/ui";
+import { HOME_DATA, type HomeData } from "./home-data";
+import { PROFILES } from "../lib/demo-profile";
+import { BookOpen, Check, FileText, Sparkles } from "lucide-react";
 
 export function Home() {
   const [done, setDone] = useState<Set<number>>(new Set());
   const { journalDone, guideDismissed } = app.use();
-  const hideBiz = usePrefs().hideBiz;
+  const { hideBiz, view } = usePrefs();
+  const D = HOME_DATA[view];
+  const P = PROFILES[view];
+  const { kpis: KPIS, tasks: TASKS } = D;
   const open = TASKS.length - done.size;
   const steps: [boolean, string, string][] = [
-    [true, "会社情報を登録する", "登録番号・決算月を設定済み"], [true, "取引先を追加する", "請求先・仕入先を登録済み"], [true, "請求書を作成する", "はじめての請求書を送付済み"],
+    [true, ...D.guideFirst], [true, "取引先を追加する", "請求先・仕入先を登録済み"], [true, "請求書を作成する", "はじめての請求書を送付済み"],
     [journalDone, "仕訳を入力してみる", journalDone ? "はじめての仕訳、登録できました" : "貸借が合うと登録できます"],
   ];
   const nDone = steps.filter((x) => x[0]).length;
@@ -41,8 +28,8 @@ export function Home() {
       <section className="card relative overflow-hidden px-7 py-6" style={{ background: "linear-gradient(115deg, var(--color-brand-soft) 0%, color-mix(in srgb, var(--color-brand-soft) 45%, var(--color-surface-muted)) 55%, var(--color-surface-muted) 100%)" }}>
         <div className="flex flex-wrap items-center gap-4">
           <div>
-            <h1 className="m-0 text-[28px] font-bold leading-snug">おはようございます、田中さん</h1>
-            <p className="mt-1 text-[13.5px] leading-7 text-text-muted">株式会社サンプル商事 ・ 2026年12月13日(日)・ 第8期 第9ヶ月<br />
+            <h1 className="m-0 text-[28px] font-bold leading-snug">おはようございます、{D.greetName}さん</h1>
+            <p className="mt-1 text-[13.5px] leading-7 text-text-muted">{P.lead}2026年12月13日(日)・ {D.dateTail}<br />
               {open > 0 ? <>今日のタスクは <b className="text-text">{open}件</b> です。期限が近いものから、一緒に片づけていきましょう。</> : <>今日のタスクは <b className="text-text">ぜんぶ完了</b> です。おつかれさまです。</>}
             </p>
             <div className="mt-4 flex gap-2">
@@ -104,7 +91,7 @@ export function Home() {
 
       <div className="grid grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] gap-4 max-xl:grid-cols-1">
         <Card title="売上・経費の推移" sub="直近6ヶ月(万円)" right={<Legend />}>
-          <div className="p-5"><Chart /></div>
+          <div className="p-5"><Chart d={D} /></div>
         </Card>
         <Card title="今月のタスク" right={<Badge>期限が近い順</Badge>}>
           {TASKS.map((t, i) => (
@@ -135,12 +122,13 @@ const Legend = () => (
   </div>
 );
 
-function Chart() {
-  const W = 560, base = 170, top = 20, max = 400, h = (v: number) => ((v / max) * (base - top));
+function Chart({ d }: { d: HomeData }) {
+  const { months: MONTHS, sales: SALES, costs: COSTS, chartMax: max } = d;
+  const W = 560, base = 170, top = 20, h = (v: number) => ((v / max) * (base - top));
   const gap = W / 6, bw = 26;
   return (
     <svg viewBox={`0 0 ${W + 30} 200`} width="100%" role="img" aria-label="月次売上と経費の推移(万円)">
-      {[0, 100, 200, 300, 400].map((v) => (
+      {[0, 1, 2, 3, 4].map((k) => k * (max / 4)).map((v) => (
         <g key={v}>
           <line x1="30" x2={W + 30} y1={base - h(v)} y2={base - h(v)} stroke="var(--color-border)" strokeDasharray={v ? "3 4" : undefined} />
           <text x="24" y={base - h(v) + 4} textAnchor="end" fontSize="10" fill="var(--color-text-faint)">{v}</text>

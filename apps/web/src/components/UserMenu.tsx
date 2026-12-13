@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { LayoutList, LogOut } from "lucide-react";
+import { PROFILES } from "../lib/demo-profile";
 import { setPrefs, usePrefs } from "../lib/prefs";
 
 /** 右上のアバター。押すとアカウントのメニューが開き、デモを終了できる。 */
@@ -26,8 +27,8 @@ export function UserMenu() {
       {open && (
         <div role="menu" className="absolute right-0 top-11 z-50 w-[220px] rounded-2xl border border-border bg-surface p-1.5 shadow-lg">
           <div className="px-3 py-2">
-            <div className="text-[13px] font-bold">田中 管理者</div>
-            <div className="text-xs text-text-muted">株式会社サンプル商事</div>
+            <div className="text-[13px] font-bold">{PROFILES[view].role}</div>
+            <div className="text-xs text-text-muted">{PROFILES[view].name}</div>
           </div>
           <div className="my-1 border-t border-border" />
           <button type="button" role="menuitem"

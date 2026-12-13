@@ -8,6 +8,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { MODULES, findModule, firstSub, modulesFor } from "./modules";
 import { Seg } from "./components/ui";
 import { applyPrefs, setPrefs, usePrefs } from "./lib/prefs";
+import { PROFILES } from "./lib/demo-profile";
 import { UserMenu } from "./components/UserMenu";
 
 export function Shell() {
@@ -41,8 +42,8 @@ export function Shell() {
       <aside className={`${open ? "max-md:fixed max-md:left-16 max-md:z-50 max-md:w-[220px]" : "max-md:hidden"} sticky top-0 flex h-screen flex-col overflow-y-auto border-r border-border bg-sidebar`}>
         <div className="px-4 pb-2.5 pt-4 text-base font-bold">Open<span className="text-primary">Biz</span></div>
         <div className="mx-3 mb-3.5 rounded-lg border border-border bg-surface-muted px-3 py-2.5 text-[13px]">
-          <div className="font-semibold leading-tight">株式会社サンプル商事</div>
-          <div className="text-xs text-text-muted">第8期 ・ 2026年12月期</div>
+          <div className="font-semibold leading-tight">{PROFILES[prefs.view].name}</div>
+          <div className="text-xs text-text-muted">{PROFILES[prefs.view].period}</div>
         </div>
         <div className="flex items-center gap-2 px-4 pb-1.5 text-base font-semibold">
           <span className="grid size-8 place-items-center rounded-xl text-on-module" style={{ background: `var(--color-${mod.color})` }}><mod.icon size={17} aria-hidden /></span>
@@ -74,7 +75,7 @@ export function Shell() {
           <div className="whitespace-nowrap text-[13px] text-text-faint">{mod.label} › <b className="font-semibold text-text">{active?.label}</b></div>
           <div className="ml-auto flex items-center gap-2">
             <label className="flex items-center gap-1.5 rounded-full border border-input-border bg-surface px-3 text-text-faint max-lg:hidden"><Search size={15} />
-              <input type="search" aria-label="検索" placeholder="取引先・証憑・従業員を検索" onKeyDown={(e) => { const v = e.currentTarget.value.trim(); if (e.key === "Enter" && !e.nativeEvent.isComposing && v) { app.set({ docQuery: v }); void navigate({ to: "/demo/$module/$sub", params: { module: "documents", sub: "list" } }); } }} className="h-[38px] w-[200px] border-0 bg-transparent text-[13px] text-text outline-none" /></label>
+              <input type="search" aria-label="検索" placeholder={prefs.view === "individual" ? "取引先・証憑を検索" : "取引先・証憑・従業員を検索"} onKeyDown={(e) => { const v = e.currentTarget.value.trim(); if (e.key === "Enter" && !e.nativeEvent.isComposing && v) { app.set({ docQuery: v }); void navigate({ to: "/demo/$module/$sub", params: { module: "documents", sub: "list" } }); } }} className="h-[38px] w-[200px] border-0 bg-transparent text-[13px] text-text outline-none" /></label>
             <Seg label="表示密度" value={density} onChange={(v) => setPrefs({ density: v })} options={[["standard", "標準"], ["compact", "コンパクト"]]} />
             <Seg label="テーマ" value={prefs.theme} onChange={(v) => setPrefs({ theme: v })} options={[["system", "自動"], ["light", "ライト"], ["dark", "ダーク"]]} />
             <button type="button" aria-label="通知" onClick={() => toast("年末調整の申告書が、あと2名分です")} className="relative grid size-[38px] place-items-center rounded-full border border-border bg-surface text-text-muted hover:bg-surface-muted"><Bell size={17} /><span className="absolute right-2 top-[7px] size-[7px] rounded-full bg-error" /></button>
