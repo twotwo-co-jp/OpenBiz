@@ -1,0 +1,19 @@
+# 開発用の PostgreSQL。`docker compose up -d` で起動する。
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openbiz
+      POSTGRES_PASSWORD: openbiz
+      POSTGRES_DB: openbiz
+    ports:
+      - "127.0.0.1:5432:5432" # 自分のマシンからだけ接続できる
+    volumes:
+      - openbiz-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openbiz"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  openbiz-db:

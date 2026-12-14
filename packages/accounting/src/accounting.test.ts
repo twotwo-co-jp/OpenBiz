@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkJournal, reverseJournal, taxByRate, totalWithTax, withholdingTax, type JournalDraft } from "./index";
+import { checkJournal, reverseJournal, calcInvoice, taxByRate, totalWithTax, withholdingTax, type JournalDraft } from "./index";
 
 const base: JournalDraft = {
   date: "2026-12-13",
@@ -93,5 +93,38 @@ describe("withholdingTax", () => {
   it("整数でない・負の金額は受け付けない", () => {
     expect(() => withholdingTax(-1)).toThrow(RangeError);
     expect(() => withholdingTax(100.5)).toThrow(RangeError);
+  });
+});
+
+describe("calcInvoice", () => {
+  it("税率ごとに合計して端数処理は 1 回", () => {
+    // 105 円 × 3 行。行ごとに切り捨てると 10 + 10 + 10 = 30 だが、税率ごとの合計 315 円から 1 回で計算すると 31 になる
+    const a = calcInvoice([{ qty: 1, unitPrice: 105, rate: 10 }, { qty: 1, unitPrice: 105, rate: 10 }, { qty: 1, unitPrice: 105, rate: 10 }]);
+    expect(a.net).toBe(315);
+    expect(a.tax).toBe(31); // 315 × 10% = 31.5 → 31
+    expect(a.total).toBe(346);
+  });
+  it("源泉徴収あり: 税抜の額に対して計算し、差引額を出す", () => {
+    const a = calcInvoice([{ qty: 1, unitPrice: 180000, rate: 10 }, { qty: 4, unitPrice: 6000, rate: 10 }], { withholding: true });
+    expect(a.net).toBe(204000);
+    expect(a.total).toBe(224400);
+    expect(a.withholdingBase).toBe(204000);
+    expect(a.withholding).toBe(20828); // 204,000 × 10.21% = 20,828.4
+    expect(a.payable).toBe(203572);
+  });
+  it("適格請求書でないものは、税込の額が源泉徴収の対象", () => {
+    const a = calcInvoice([{ qty: 1, unitPrice: 50000, rate: 10 }], { withholding: true, qualified: false });
+    expect(a.withholdingBase).toBe(55000);
+    expect(a.withholding).toBe(5615); // 55,000 × 10.21% = 5,615.5
+  });
+  it("源泉なしなら差引額は税込合計と同じ", () => {
+    const a = calcInvoice([{ qty: 2, unitPrice: 1000, rate: 8 }]);
+    expect(a.withholding).toBe(0);
+    expect(a.payable).toBe(a.total);
+  });
+  it("数量・単価が不正なら受け付けない", () => {
+    expect(() => calcInvoice([{ qty: 0, unitPrice: 100, rate: 10 }])).toThrow(RangeError);
+    expect(() => calcInvoice([{ qty: 1, unitPrice: -1, rate: 10 }])).toThrow(RangeError);
+    expect(() => calcInvoice([{ qty: 1, unitPrice: 10.5, rate: 10 }])).toThrow(RangeError);
   });
 });

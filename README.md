@@ -14,11 +14,23 @@
 
 ```sh
 pnpm install
+cp .env.example .env          # 開発用の接続先(DATABASE_URL)
+docker compose up -d --wait   # 開発用の PostgreSQL
+pnpm --filter @openbiz/server db:migrate   # テーブルとトリガーを作る
+pnpm --filter @openbiz/server db:seed      # 開発用の事業所を作り、その ID を表示する
 pnpm dev        # web: :5173 / admin: :5174 / server: :8787
-pnpm test
+pnpm test       # サーバーのテストは、メモリ上の Postgres(PGlite)を使うので、Docker は要らない
 pnpm design:lint
 pnpm design:theme   # DESIGN.md から packages/ui/src/theme.generated.css を再生成
 ```
+
+API はまだ認証が無く、事業所を `x-tenant-id` ヘッダーで指定する暫定の仕組みです(公開しないでください)。
+
+```sh
+curl -H "x-tenant-id: <seed で表示された ID>" http://localhost:8787/api/invoices
+```
+
+テーブルを変えるときは、`apps/server/src/db/schema.ts` を直して `pnpm --filter @openbiz/server db:generate` を実行します。
 
 ## 貢献
 

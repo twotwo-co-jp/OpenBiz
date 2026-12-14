@@ -1,8 +1,7 @@
-import { taxByRate } from "@openbiz/accounting";
 import { yen, type Invoice } from "../data";
 import { PROFILES } from "../lib/demo-profile";
 import { usePrefs } from "../lib/prefs";
-import { lineAmts, totalsOf } from "../lib/invoice-calc";
+import { totalsOf } from "../lib/invoice-calc";
 import { Tbl } from "./ui";
 
 /** 請求書のプレビュー(一覧の右側と、作成画面で使う)。 */
@@ -10,8 +9,8 @@ export function InvoiceDoc({ inv }: { inv: Invoice }) {
   const { view } = usePrefs();
   const issuer = PROFILES[view].issuer;
   const qualified = inv.qualified !== false;
-  const by = taxByRate(lineAmts(inv));
   const t = totalsOf(inv);
+  const by = t.byRate;
   return (
     <div className="card px-7 py-6">
       <div className="flex flex-wrap justify-between gap-3.5">
